@@ -3,7 +3,7 @@
 Site para uma fotógrafa profissional: portefólio, serviços, reservas de sessões online e um
 back-office para gerir tudo. Projeto de Aptidão Profissional (PAP).
 
-**Demonstração online:** _(link do GitHub Pages)_
+**Demonstração online:** https://mikapranger.github.io/WebSite_Fotografia/
 A demo é uma cópia estática do site e os formulários não guardam dados, porque o GitHub Pages
 não executa PHP. Uma faixa no fundo da página permite mudar entre as três vistas:
 
