@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <base href="../">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Josefina Silva Photography — fotografia de casamentos, sessões em estúdio e eventos.">
+    <title>Reservar | Josefina Silva Photography</title>
+    <link rel="icon" type="image/png" href="imagens/favicon.png">
+    <link rel="stylesheet" href="css/Global.css?v=1796835847">
+            <link rel="stylesheet" href="css/calendario.css?v=1796835949">
+        <script src="js/dropdown.js?v=1796835609" defer></script>
+    <script src="js/modals.js?v=1796835782" defer></script>
+            <script src="js/calendar.js?v=1796835949" defer></script>
+        <script>window.calendarioConfig = {"logado":true,"admin":true,"hoje":"2026-12-09","horas":["10:00","11:00","12:00","13:00","14:00","15:00","16:00","17:00","18:00","19:00"],"ocupados":{"2026-12-15":["11:00"],"2026-12-19":["10:00","15:00"],"2027-01-08":["17:00"],"2027-01-14":["14:00"]},"minhas":{"2026-12-19":[{"hora":"10:00","status":"confirmada","servico":"Casamentos","cliente":"Ana Ribeiro"},{"hora":"15:00","status":"pendente","servico":"Batizados e Eventos","cliente":"Tiago Moreira"}],"2026-12-15":[{"hora":"11:00","status":"confirmada","servico":"Sessão em Estúdio","cliente":"Cliente Demo"}],"2026-12-22":[{"hora":"12:00","status":"cancelada","servico":"Batizados e Eventos","cliente":"Ana Ribeiro"}],"2027-01-14":[{"hora":"14:00","status":"pendente","servico":"Sessão em Estúdio","cliente":"Ana Ribeiro"}],"2026-11-20":[{"hora":"16:00","status":"confirmada","servico":"Sessão em Estúdio","cliente":"Tiago Moreira"}],"2027-01-08":[{"hora":"17:00","status":"pendente","servico":"Sessão em Estúdio","cliente":"Cliente Demo"}]}};</script>    <meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+<div class="wrapper" style="background-image: url('imagens/bg_login_page.jpg');">
+    <header class="site-header">
+        <a href="vista-admin/index.html" class="logo-link">
+            <img src="imagens/logo_josefinasilva_transparente_branco.png" alt="Josefina Silva Photography" class="logo">
+        </a>
+
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+
+        <nav id="menu-principal">
+            <ul>
+                                    <li><a href="vista-admin/index.html">Home</a></li>
+                                    <li><a href="vista-admin/galeria.html">Galeria</a></li>
+                                    <li><a href="vista-admin/reservar.html" class="ativo" aria-current="page">Reservar</a></li>
+                                    <li><a href="vista-admin/servicos.html">Serviços</a></li>
+                                    <li><a href="vista-admin/sobre.html">Sobre</a></li>
+                                    <li><a href="vista-admin/contacto.html">Contacto</a></li>
+                                                    <li><a href="admin/index.html" class="link-admin">🛠 Admin</a></li>
+                            </ul>
+        </nav>
+
+        <div class="dropdown">
+            <button type="button" id="login-icon" class="login-button" aria-label="Conta" aria-haspopup="true">
+                <img
+                    id="login-img"
+                    src="imagens/user_icon_yesloggedin.png"
+                    alt=""
+                    class="login"
+                    data-loggedin="1"
+                >
+            </button>
+            <div id="dropdown-menu" class="dropdown-content">
+                                    <span class="dropdown-nome">Olá, Administrador</span>
+                    <a href="vista-admin/minha-conta.html">Minha Conta</a>
+                    <a href="index.html">Terminar sessão</a>
+                            </div>
+        </div>
+    </header>
+
+    <main class="calendar-container">
+        <div class="calendar-box">
+            <h1 class="calendar-titulo">Reservar uma sessão</h1>
+            <p class="calendar-ajuda">
+                Escolha um dia disponível no calendário e depois a hora.
+                            </p>
+
+            <div class="calendar-header">
+                <button type="button" id="prevMonth" aria-label="Mês anterior">&lsaquo;</button>
+                <span id="monthYear" aria-live="polite"></span>
+                <button type="button" id="nextMonth" aria-label="Mês seguinte">&rsaquo;</button>
+            </div>
+            <table class="calendar-table">
+                <thead>
+                    <tr><th>Dom</th><th>Seg</th><th>Ter</th><th>Qua</th><th>Qui</th><th>Sex</th><th>Sáb</th></tr>
+                </thead>
+                <tbody id="calendarBody"></tbody>
+            </table>
+
+            <ul class="calendar-legenda">
+                <li><span class="leg leg-livre"></span> Disponível</li>
+                <li><span class="leg leg-parcial"></span> Algumas horas ocupadas</li>
+                <li><span class="leg leg-lotado"></span> Indisponível</li>
+                                    <li><span class="leg leg-minha"></span> Tem reservas</li>
+                            </ul>
+        </div>
+    </main>
+
+    <!-- Escolher a hora -->
+    <div class="modal-bg" id="hora-popup">
+        <div class="modal-caixa">
+            <button type="button" class="modal-fechar" aria-label="Fechar">&times;</button>
+            <h3 id="hora-popup-titulo">Escolha a hora</h3>
+            <div id="reservas-do-dia"></div>
+            <div id="horas-lista" class="horas-lista"></div>
+        </div>
+    </div>
+
+    <!-- Confirmar a reserva -->
+    <div class="modal-bg" id="reserva-modal">
+        <div class="modal-caixa">
+            <button type="button" class="modal-fechar" aria-label="Fechar">&times;</button>
+            <h3>Confirmar reserva</h3>
+            <p class="reserva-resumo">
+                <strong>Cliente:</strong> Administrador<br>
+                <strong>Data:</strong> <span id="resumoData"></span><br>
+                <strong>Hora:</strong> <span id="resumoHora"></span>
+            </p>
+            <form id="formReserva" method="post">
+                <input type="hidden" name="csrf_token" value="fcc8252d136f48a8a8afc63e637e2196720186887f602d6f3d29da5b99c78ff4">                <input type="hidden" id="dataReserva" name="data">
+                <input type="hidden" id="horaReserva" name="hora">
+                <label for="servicoReserva">Serviço</label>
+                <select id="servicoReserva" name="servico" required>
+                    <option value="">Selecione um serviço</option>
+                                            <option value="3">Batizados e Eventos</option>
+                                            <option value="1">Casamentos</option>
+                                            <option value="2">Sessão em Estúdio</option>
+                                    </select>
+                <label for="detalhesReserva">Detalhes (opcional)</label>
+                <textarea id="detalhesReserva" name="detalhes" rows="3" maxlength="500" placeholder="Local, número de pessoas, ideias para a sessão…"></textarea>
+                <button type="submit" class="btn" style="margin-top:16px;width:100%;">Reservar</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Login necessário -->
+    <div class="modal-bg" id="login-modal">
+        <div class="modal-caixa" style="text-align:center;">
+            <button type="button" class="modal-fechar" aria-label="Fechar">&times;</button>
+            <h3>Login necessário</h3>
+            <p>Para fazer uma reserva tem de iniciar sessão.</p>
+            <p>
+                <a href="login.html" class="btn">Fazer login</a>
+                <a href="registar.html" class="btn btn-secundario">Criar conta</a>
+            </p>
+        </div>
+    </div>
+
+    <footer class="Rodape">
+        <div class="rodape-row">
+            <div class="rodape-logo-nav">
+                <div class="rodape-logo">
+                    <a href="vista-admin/index.html">
+                        <img src="imagens/logo_josefinasilva_transparente_branco.png" alt="Josefina Silva Photography" class="logoRodape">
+                    </a>
+                </div>
+                <div class="rodape-nav-col">
+                    <div class="navrodape navrodape-row1">
+                        <a href="vista-admin/index.html">Home</a>
+                        <span>|</span>
+                        <a href="vista-admin/galeria.html">Galeria</a>
+                        <span>|</span>
+                        <a href="vista-admin/reservar.html">Reservar</a>
+                    </div>
+                    <div class="navrodape navrodape-row2">
+                        <a href="vista-admin/servicos.html">Serviços</a>
+                        <span>|</span>
+                        <a href="vista-admin/sobre.html">Sobre</a>
+                        <span>|</span>
+                        <a href="vista-admin/contacto.html">Contacto</a>
+                                                    <span>|</span>
+                            <a href="admin/index.html" class="admin-link">🛠 Admin</a>
+                                            </div>
+                </div>
+            </div>
+            <div class="Conecte_se">
+                <div class="social-label">FIQUE CONECTADO</div>
+                <div class="social-label">SIGA-ME NAS REDES</div>
+                <div class="social-icons">
+                                            <a href="https://www.instagram.com/josefinaphotography/" target="_blank" rel="noopener" title="Instagram">
+                            <img src="imagens/Instagram_icon.png" alt="Instagram">
+                        </a>
+                                            <a href="https://www.facebook.com/Josefinasilvaphotography" target="_blank" rel="noopener" title="Facebook">
+                            <img src="imagens/Facebook_icon.png" alt="Facebook">
+                        </a>
+                                            <a href="https://pt.pinterest.com/josefinageral/_created/" target="_blank" rel="noopener" title="Pinterest">
+                            <img src="imagens/Pinterest_icon.png" alt="Pinterest">
+                        </a>
+                                            <a href="https://x.com/GeralJosefina" target="_blank" rel="noopener" title="X">
+                            <img src="imagens/X_icon.png" alt="X">
+                        </a>
+                                    </div>
+            </div>
+        </div>
+        <div class="rodape-separador"></div>
+        <div class="rodape-direitos">
+            <p>&copy; 2026 Josefina Silva Photography. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+</div><!-- /.wrapper -->
+
+<script src="js/demo.js" data-base="" data-vista="vista-admin"></script>
+</body>
+</html>

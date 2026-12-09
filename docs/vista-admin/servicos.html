@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <base href="../">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Josefina Silva Photography — fotografia de casamentos, sessões em estúdio e eventos.">
+    <title>Serviços | Josefina Silva Photography</title>
+    <link rel="icon" type="image/png" href="imagens/favicon.png">
+    <link rel="stylesheet" href="css/Global.css?v=1796835847">
+            <link rel="stylesheet" href="css/servicos.css?v=1796835813">
+        <script src="js/dropdown.js?v=1796835609" defer></script>
+    <script src="js/modals.js?v=1796835782" defer></script>
+            <meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+<div class="wrapper" style="background-image: url('imagens/bg_login_page.jpg');">
+    <header class="site-header">
+        <a href="vista-admin/index.html" class="logo-link">
+            <img src="imagens/logo_josefinasilva_transparente_branco.png" alt="Josefina Silva Photography" class="logo">
+        </a>
+
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+
+        <nav id="menu-principal">
+            <ul>
+                                    <li><a href="vista-admin/index.html">Home</a></li>
+                                    <li><a href="vista-admin/galeria.html">Galeria</a></li>
+                                    <li><a href="vista-admin/reservar.html">Reservar</a></li>
+                                    <li><a href="vista-admin/servicos.html" class="ativo" aria-current="page">Serviços</a></li>
+                                    <li><a href="vista-admin/sobre.html">Sobre</a></li>
+                                    <li><a href="vista-admin/contacto.html">Contacto</a></li>
+                                                    <li><a href="admin/index.html" class="link-admin">🛠 Admin</a></li>
+                            </ul>
+        </nav>
+
+        <div class="dropdown">
+            <button type="button" id="login-icon" class="login-button" aria-label="Conta" aria-haspopup="true">
+                <img
+                    id="login-img"
+                    src="imagens/user_icon_yesloggedin.png"
+                    alt=""
+                    class="login"
+                    data-loggedin="1"
+                >
+            </button>
+            <div id="dropdown-menu" class="dropdown-content">
+                                    <span class="dropdown-nome">Olá, Administrador</span>
+                    <a href="vista-admin/minha-conta.html">Minha Conta</a>
+                    <a href="index.html">Terminar sessão</a>
+                            </div>
+        </div>
+    </header>
+
+    <main class="caixa-conteudo">
+        <h1>Serviços</h1>
+        <div class="titulo-divisor"></div>
+
+                    <div class="admin-barra">
+                <button type="button" class="btn" data-abrir-modal="modal-novo-servico">+ Adicionar serviço</button>
+                <button type="button" class="btn btn-secundario" data-abrir-modal="modal-imagem-servico">+ Adicionar imagem a um serviço</button>
+            </div>
+        
+        
+        <div class="servicos-grelha">
+                            <article class="servico-cartao">
+                    <button type="button" class="servico-capa" data-abrir-modal="servico-3" aria-label="Ver detalhes de Batizados e Eventos">
+                                                    <span class="servico-sem-img">📷</span>
+                                            </button>
+                    <div class="servico-info">
+                        <h2>Batizados e Eventos</h2>
+                        <p class="servico-preco">desde 300,00 €</p>
+                        <p class="servico-desc">Cobertura fotográfica de batizados, aniversários e outros eventos familiares (até 4 horas).</p>
+                        <div class="servico-acoes">
+                            <button type="button" class="btn btn-secundario btn-pequeno" data-abrir-modal="servico-3">Ver detalhes</button>
+                            <a href="vista-admin/reservar.html?servico=3" class="btn btn-pequeno">Reservar</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Detalhes do serviço -->
+                <div class="modal-bg" id="servico-3">
+                    <div class="modal-caixa servico-modal">
+                        <button type="button" class="modal-fechar" aria-label="Fechar">&times;</button>
+                        <h2>Batizados e Eventos</h2>
+                        <p class="servico-preco">desde 300,00 €</p>
+                                                <p class="servico-desc-completa">Cobertura fotográfica de batizados, aniversários e outros eventos familiares (até 4 horas).</p>
+                        <a href="vista-admin/reservar.html?servico=3" class="btn">Reservar este serviço</a>
+                    </div>
+                </div>
+                            <article class="servico-cartao">
+                    <button type="button" class="servico-capa" data-abrir-modal="servico-1" aria-label="Ver detalhes de Casamentos">
+                                                    <img src="admin/imagens_galeria/casamento_patricia_pedro.jpg" alt="" loading="lazy">
+                                            </button>
+                    <div class="servico-info">
+                        <h2>Casamentos</h2>
+                        <p class="servico-preco">desde 950,00 €</p>
+                        <p class="servico-desc">Reportagem completa do dia do casamento: preparativos, cerimónia, sessão de casal e festa. Inclui galeria online com todas as fotografias e…</p>
+                        <div class="servico-acoes">
+                            <button type="button" class="btn btn-secundario btn-pequeno" data-abrir-modal="servico-1">Ver detalhes</button>
+                            <a href="vista-admin/reservar.html?servico=1" class="btn btn-pequeno">Reservar</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Detalhes do serviço -->
+                <div class="modal-bg" id="servico-1">
+                    <div class="modal-caixa servico-modal">
+                        <button type="button" class="modal-fechar" aria-label="Fechar">&times;</button>
+                        <h2>Casamentos</h2>
+                        <p class="servico-preco">desde 950,00 €</p>
+                                                    <div class="modal-imagens">
+                                                                    <div class="modal-img-wrapper">
+                                        <a href="admin/imagens_galeria/casamento_patricia_pedro.jpg" target="_blank" rel="noopener">
+                                            <img src="admin/imagens_galeria/casamento_patricia_pedro.jpg" alt="Patrícia &amp; Pedro" loading="lazy">
+                                        </a>
+                                                                                    <form method="post" action="#" onsubmit="return confirm('Eliminar esta imagem?');">
+                                                <input type="hidden" name="csrf_token" value="fcc8252d136f48a8a8afc63e637e2196720186887f602d6f3d29da5b99c78ff4">                                                <input type="hidden" name="id" value="4">
+                                                <input type="hidden" name="voltar" value="servicos_ver">
+                                                <button type="submit" class="btn-eliminar-imagem" title="Eliminar imagem">&times;</button>
+                                            </form>
+                                                                            </div>
+                                                                    <div class="modal-img-wrapper">
+                                        <a href="admin/imagens_galeria/aliancas.jpg" target="_blank" rel="noopener">
+                                            <img src="admin/imagens_galeria/aliancas.jpg" alt="Alianças" loading="lazy">
+                                        </a>
+                                                                                    <form method="post" action="#" onsubmit="return confirm('Eliminar esta imagem?');">
+                                                <input type="hidden" name="csrf_token" value="fcc8252d136f48a8a8afc63e637e2196720186887f602d6f3d29da5b99c78ff4">                                                <input type="hidden" name="id" value="5">
+                                                <input type="hidden" name="voltar" value="servicos_ver">
+                                                <button type="submit" class="btn-eliminar-imagem" title="Eliminar imagem">&times;</button>
+                                            </form>
+                                                                            </div>
+                                                            </div>
+                                                <p class="servico-desc-completa">Reportagem completa do dia do casamento: preparativos, cerimónia, sessão de casal e festa. Inclui galeria online com todas as fotografias editadas.</p>
+                        <a href="vista-admin/reservar.html?servico=1" class="btn">Reservar este serviço</a>
+                    </div>
+                </div>
+                            <article class="servico-cartao">
+                    <button type="button" class="servico-capa" data-abrir-modal="servico-2" aria-label="Ver detalhes de Sessão em Estúdio">
+                                                    <span class="servico-sem-img">📷</span>
+                                            </button>
+                    <div class="servico-info">
+                        <h2>Sessão em Estúdio</h2>
+                        <p class="servico-preco">desde 100,00 €</p>
+                        <p class="servico-desc">Sessão de 1 hora em estúdio, ideal para retratos individuais, de casal ou de família. Inclui 15 fotografias editadas.</p>
+                        <div class="servico-acoes">
+                            <button type="button" class="btn btn-secundario btn-pequeno" data-abrir-modal="servico-2">Ver detalhes</button>
+                            <a href="vista-admin/reservar.html?servico=2" class="btn btn-pequeno">Reservar</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Detalhes do serviço -->
+                <div class="modal-bg" id="servico-2">
+                    <div class="modal-caixa servico-modal">
+                        <button type="button" class="modal-fechar" aria-label="Fechar">&times;</button>
+                        <h2>Sessão em Estúdio</h2>
+                        <p class="servico-preco">desde 100,00 €</p>
+                                                <p class="servico-desc-completa">Sessão de 1 hora em estúdio, ideal para retratos individuais, de casal ou de família. Inclui 15 fotografias editadas.</p>
+                        <a href="vista-admin/reservar.html?servico=2" class="btn">Reservar este serviço</a>
+                    </div>
+                </div>
+                    </div>
+    </main>
+
+            <div class="modal-bg" id="modal-novo-servico">
+            <div class="modal-caixa">
+                <button type="button" class="modal-fechar" aria-label="Fechar">&times;</button>
+                <h3>Novo serviço</h3>
+                <form method="post">
+                    <input type="hidden" name="csrf_token" value="fcc8252d136f48a8a8afc63e637e2196720186887f602d6f3d29da5b99c78ff4">                    <label for="nome">Nome do serviço</label>
+                    <input type="text" name="nome" id="nome" maxlength="100" required>
+                    <label for="preco">Preço (€)</label>
+                    <input type="number" name="preco" id="preco" min="0" step="0.01" required>
+                    <label for="descricao">Descrição</label>
+                    <textarea name="descricao" id="descricao" rows="4" required></textarea>
+                    <button type="submit" name="novo_servico" value="1" class="btn" style="margin-top:16px;width:100%;">Adicionar</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="modal-bg" id="modal-imagem-servico">
+            <div class="modal-caixa">
+                <button type="button" class="modal-fechar" aria-label="Fechar">&times;</button>
+                <h3>Adicionar imagem a um serviço</h3>
+                <form method="post" enctype="multipart/form-data" action="#">
+                    <input type="hidden" name="csrf_token" value="fcc8252d136f48a8a8afc63e637e2196720186887f602d6f3d29da5b99c78ff4">                    <input type="hidden" name="voltar" value="servicos_ver">
+                    <label for="servico_id">Serviço</label>
+                    <select name="servico_id" id="servico_id" required>
+                        <option value="">Escolha o serviço</option>
+                                                    <option value="3">Batizados e Eventos</option>
+                                                    <option value="1">Casamentos</option>
+                                                    <option value="2">Sessão em Estúdio</option>
+                                            </select>
+                    <label for="imagem">Imagem (JPG, PNG ou WEBP, máx. 8 MB)</label>
+                    <input type="file" name="imagem" id="imagem" accept="image/jpeg,image/png,image/webp" required>
+                    <button type="submit" class="btn" style="margin-top:16px;width:100%;">Carregar imagem</button>
+                </form>
+            </div>
+        </div>
+    
+    <footer class="Rodape">
+        <div class="rodape-row">
+            <div class="rodape-logo-nav">
+                <div class="rodape-logo">
+                    <a href="vista-admin/index.html">
+                        <img src="imagens/logo_josefinasilva_transparente_branco.png" alt="Josefina Silva Photography" class="logoRodape">
+                    </a>
+                </div>
+                <div class="rodape-nav-col">
+                    <div class="navrodape navrodape-row1">
+                        <a href="vista-admin/index.html">Home</a>
+                        <span>|</span>
+                        <a href="vista-admin/galeria.html">Galeria</a>
+                        <span>|</span>
+                        <a href="vista-admin/reservar.html">Reservar</a>
+                    </div>
+                    <div class="navrodape navrodape-row2">
+                        <a href="vista-admin/servicos.html">Serviços</a>
+                        <span>|</span>
+                        <a href="vista-admin/sobre.html">Sobre</a>
+                        <span>|</span>
+                        <a href="vista-admin/contacto.html">Contacto</a>
+                                                    <span>|</span>
+                            <a href="admin/index.html" class="admin-link">🛠 Admin</a>
+                                            </div>
+                </div>
+            </div>
+            <div class="Conecte_se">
+                <div class="social-label">FIQUE CONECTADO</div>
+                <div class="social-label">SIGA-ME NAS REDES</div>
+                <div class="social-icons">
+                                            <a href="https://www.instagram.com/josefinaphotography/" target="_blank" rel="noopener" title="Instagram">
+                            <img src="imagens/Instagram_icon.png" alt="Instagram">
+                        </a>
+                                            <a href="https://www.facebook.com/Josefinasilvaphotography" target="_blank" rel="noopener" title="Facebook">
+                            <img src="imagens/Facebook_icon.png" alt="Facebook">
+                        </a>
+                                            <a href="https://pt.pinterest.com/josefinageral/_created/" target="_blank" rel="noopener" title="Pinterest">
+                            <img src="imagens/Pinterest_icon.png" alt="Pinterest">
+                        </a>
+                                            <a href="https://x.com/GeralJosefina" target="_blank" rel="noopener" title="X">
+                            <img src="imagens/X_icon.png" alt="X">
+                        </a>
+                                    </div>
+            </div>
+        </div>
+        <div class="rodape-separador"></div>
+        <div class="rodape-direitos">
+            <p>&copy; 2026 Josefina Silva Photography. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+</div><!-- /.wrapper -->
+
+<script src="js/demo.js" data-base="" data-vista="vista-admin"></script>
+</body>
+</html>

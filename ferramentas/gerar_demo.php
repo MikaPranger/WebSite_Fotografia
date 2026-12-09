@@ -29,6 +29,10 @@ $mapa = [
     'admin/mensagens.php'   => 'admin/mensagens.html',
 ];
 
+// páginas públicas que também são geradas com sessão de administrador (em vista-admin/)
+const PAGINAS_VISTA_ADMIN = ['Homepage.php', 'index.php', 'galeria_ver.php', 'Servicos_ver.php', 'Sobre.php',
+                             'Contacto.php', 'Reservar.php', 'pagina_utilizador.php'];
+
 function pedido($url, $post = null)
 {
     global $cookies;
@@ -81,13 +85,18 @@ function relativo($dePasta, $para)
     return str_starts_with($para, $dePasta . '/') ? substr($para, strlen($dePasta) + 1) : '../' . $para;
 }
 
-function reescrever($html, $paginaSaida)
+// $vistaAdmin = página pública vista pelo administrador (guardada em vista-admin/)
+function reescrever($html, $paginaSaida, $vistaAdmin = false)
 {
     global $mapa;
-    $pasta = dirname($paginaSaida) === '.' ? '' : dirname($paginaSaida);
+    // as páginas da vista-admin foram obtidas a partir da raiz e usam <base href="../">,
+    // por isso os caminhos delas continuam relativos à raiz
+    $pasta = ($vistaAdmin || dirname($paginaSaida) === '.') ? '' : dirname($paginaSaida);
     $prefixo = $pasta === '' ? '' : '../';
+    // quem está como administrador continua na vista de administrador ao navegar no site
+    $paraVistaAdmin = $vistaAdmin || $pasta === 'admin';
 
-    $html = preg_replace_callback('/\b(href|action)="([^"]*)"/', function ($m) use ($pasta, $mapa) {
+    $html = preg_replace_callback('/\b(href|action)="([^"]*)"/', function ($m) use ($pasta, $mapa, $paraVistaAdmin) {
         [$tudo, $attr, $url] = $m;
         if ($attr === 'action') return 'action="#"';
         if ($url === '' || preg_match('#^(https?:|mailto:|tel:|\#|javascript:|data:)#i', $url)) return $tudo;
@@ -98,7 +107,11 @@ function reescrever($html, $paginaSaida)
         if (!isset($mapa[$alvo]) || preg_match('/(^|&)(id|mes)=/', $query)) {
             return 'href="#demo"';
         }
-        $novo = relativo($pasta, $mapa[$alvo]);
+        $ficheiro = $mapa[$alvo];
+        if ($paraVistaAdmin && in_array($alvo, PAGINAS_VISTA_ADMIN, true)) {
+            $ficheiro = 'vista-admin/' . $ficheiro;
+        }
+        $novo = relativo($pasta, $ficheiro);
         if ($alvo === 'Reservar.php' && preg_match('/servico=\d+/', $query, $q)) $novo .= '?' . $q[0];
         return 'href="' . htmlspecialchars($novo) . '"';
     }, $html);
@@ -107,16 +120,20 @@ function reescrever($html, $paginaSaida)
         $html = str_replace('</head>',
             "    <meta name=\"robots\" content=\"noindex, nofollow\">\n</head>", $html);
     }
+    $vista = $vistaAdmin ? 'vista-admin' : ($pasta === 'admin' ? 'backoffice' : 'visitante');
+    if ($vistaAdmin) {
+        $html = preg_replace('/<head>/', "<head>\n    <base href=\"../\">", $html, 1);
+    }
     $html = str_replace('</body>',
-        "<script src=\"{$prefixo}js/demo.js\" data-base=\"{$prefixo}\"></script>\n</body>", $html);
+        "<script src=\"{$prefixo}js/demo.js\" data-base=\"{$prefixo}\" data-vista=\"$vista\"></script>\n</body>", $html);
     return $html;
 }
 
-function guardar($paginaPhp, $html)
+function guardar($paginaPhp, $html, $vistaAdmin = false)
 {
     global $mapa, $saida;
-    $destino = $mapa[$paginaPhp];
-    $html = reescrever($html, $destino);
+    $destino = ($vistaAdmin ? 'vista-admin/' : '') . $mapa[$paginaPhp];
+    $html = reescrever($html, $destino, $vistaAdmin);
     if ($destino === 'reservar.html') {
         // na demo o visitante pode experimentar o calendário como se tivesse sessão iniciada
         $html = preg_replace('#(window\.calendarioConfig = .*?;</script>)#s',
@@ -168,6 +185,11 @@ echo "Back-office:\n";
 entrar('admin@josefinasilva.pt', 'Admin123!');
 foreach (['dashboard', 'reservas', 'utilizadores', 'servicos', 'galeria', 'mensagens'] as $p) {
     guardar("admin/$p.php", pedido("$base/admin/$p.php"));
+}
+
+echo "Site público visto pelo administrador:\n";
+foreach (array_diff(PAGINAS_VISTA_ADMIN, ['index.php']) as $p) {
+    guardar($p, pedido("$base/$p"), true);
 }
 @unlink($cookies);
 

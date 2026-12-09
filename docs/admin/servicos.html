@@ -31,7 +31,7 @@
                     <span class="icone">✉️</span> Mensagens                    <span class="contador">2</span>                </a>
                     </nav>
         <div class="admin-sidebar-rodape">
-            <a href="../index.html">← Ver o site</a>
+            <a href="../vista-admin/index.html">← Ver o site</a>
             <a href="../index.html">Terminar sessão</a>
         </div>
     </aside>
@@ -66,7 +66,7 @@
                     <div class="acoes">
                         <a href="#demo" class="btn btn-pequeno">Editar</a>
                         <form method="post">
-                            <input type="hidden" name="csrf_token" value="3281fddfa65d9435078dbf1697ac71da03a6520afebdb6265416b8cdb4d00baf">                            <input type="hidden" name="alternar_id" value="3">
+                            <input type="hidden" name="csrf_token" value="fcc8252d136f48a8a8afc63e637e2196720186887f602d6f3d29da5b99c78ff4">                            <input type="hidden" name="alternar_id" value="3">
                                                             <button type="submit" class="btn btn-perigo btn-pequeno" data-confirmar="Desativar o serviço Batizados e Eventos? Deixa de aparecer no site.">Desativar</button>
                                                     </form>
                     </div>
@@ -83,7 +83,7 @@
                     <div class="acoes">
                         <a href="#demo" class="btn btn-pequeno">Editar</a>
                         <form method="post">
-                            <input type="hidden" name="csrf_token" value="3281fddfa65d9435078dbf1697ac71da03a6520afebdb6265416b8cdb4d00baf">                            <input type="hidden" name="alternar_id" value="1">
+                            <input type="hidden" name="csrf_token" value="fcc8252d136f48a8a8afc63e637e2196720186887f602d6f3d29da5b99c78ff4">                            <input type="hidden" name="alternar_id" value="1">
                                                             <button type="submit" class="btn btn-perigo btn-pequeno" data-confirmar="Desativar o serviço Casamentos? Deixa de aparecer no site.">Desativar</button>
                                                     </form>
                     </div>
@@ -100,7 +100,7 @@
                     <div class="acoes">
                         <a href="#demo" class="btn btn-pequeno">Editar</a>
                         <form method="post">
-                            <input type="hidden" name="csrf_token" value="3281fddfa65d9435078dbf1697ac71da03a6520afebdb6265416b8cdb4d00baf">                            <input type="hidden" name="alternar_id" value="2">
+                            <input type="hidden" name="csrf_token" value="fcc8252d136f48a8a8afc63e637e2196720186887f602d6f3d29da5b99c78ff4">                            <input type="hidden" name="alternar_id" value="2">
                                                             <button type="submit" class="btn btn-perigo btn-pequeno" data-confirmar="Desativar o serviço Sessão em Estúdio? Deixa de aparecer no site.">Desativar</button>
                                                     </form>
                     </div>
@@ -113,7 +113,7 @@
     <form method="post" class="form-admin">
         <button type="button" class="modal-fechar" aria-label="Fechar">&times;</button>
         <h2 style="margin-top:0;">Novo serviço</h2>
-        <input type="hidden" name="csrf_token" value="3281fddfa65d9435078dbf1697ac71da03a6520afebdb6265416b8cdb4d00baf">        <label for="nome">Nome</label>
+        <input type="hidden" name="csrf_token" value="fcc8252d136f48a8a8afc63e637e2196720186887f602d6f3d29da5b99c78ff4">        <label for="nome">Nome</label>
         <input type="text" name="nome" id="nome" maxlength="100" required>
         <label for="preco">Preço (€)</label>
         <input type="number" name="preco" id="preco" min="0" step="0.01" required>
@@ -126,6 +126,6 @@
         </main>
     </div>
 </div>
-<script src="../js/demo.js" data-base="../"></script>
+<script src="../js/demo.js" data-base="../" data-vista="backoffice"></script>
 </body>
 </html>

@@ -5,7 +5,8 @@
 
     var script = document.currentScript;
     var base = (script && script.getAttribute('data-base')) || '';
-    var emAdmin = base === '../';
+    // visitante | vista-admin (site público como administrador) | backoffice
+    var vista = (script && script.getAttribute('data-vista')) || 'visitante';
 
     var css = document.createElement('style');
     css.textContent =
@@ -31,11 +32,20 @@
     // ---------- faixa fixa ----------
     var faixa = document.createElement('div');
     faixa.className = 'demo-faixa';
-    faixa.innerHTML = emAdmin
-        ? '<span>Back-office em <strong>modo demonstração</strong> (dados fictícios)</span>' +
-          '<a href="../index.html">Ver o site</a><button type="button" aria-label="Fechar">×</button>'
-        : '<span>Versão de <strong>demonstração</strong> — os formulários estão desativados</span>' +
-          '<a href="admin/index.html">Ver back-office</a><button type="button" aria-label="Fechar">×</button>';
+    var FECHAR = '<button type="button" aria-label="Fechar">×</button>';
+    if (vista === 'backoffice') {
+        faixa.innerHTML = '<span>Back-office em <strong>modo demonstração</strong> (dados fictícios)</span>' +
+            '<a href="../vista-admin/index.html">Ver o site como admin</a>' +
+            '<a href="../index.html">Ver como visitante</a>' + FECHAR;
+    } else if (vista === 'vista-admin') {
+        faixa.innerHTML = '<span>Demo — a ver o site <strong>como administrador</strong></span>' +
+            '<a href="admin/index.html">Back-office</a>' +
+            '<a href="index.html">Ver como visitante</a>' + FECHAR;
+    } else {
+        faixa.innerHTML = '<span>Versão de <strong>demonstração</strong> — os formulários estão desativados</span>' +
+            '<a href="vista-admin/index.html">Ver como administrador</a>' +
+            '<a href="admin/index.html">Back-office</a>' + FECHAR;
+    }
     faixa.querySelector('button').addEventListener('click', function () { faixa.remove(); });
     document.body.appendChild(faixa);
 
@@ -79,8 +89,10 @@
 
         if (form.querySelector('input[type="password"]') && /login/i.test(location.pathname)) {
             aviso('Login de demonstração',
-                'Na demo não é preciso fazer login. Pode ver diretamente as páginas da área de cliente e do back-office:',
-                [['Área de cliente', 'minha-conta.html'], ['Back-office', 'admin/index.html']]);
+                'Na demo não é preciso fazer login. Escolha como quer ver o site:',
+                [['Área de cliente', 'minha-conta.html'],
+                 ['Site como administrador', 'vista-admin/index.html'],
+                 ['Back-office', 'admin/index.html']]);
             return;
         }
         if (form.id === 'formReserva') {

@@ -57,7 +57,7 @@
             <h2>Os meus dados</h2>
             <p class="conta-desde">Cliente desde 09/12/2026</p>
             <form method="post">
-                <input type="hidden" name="csrf_token" value="25ff30e9705737a52fb27c8d9a26b83aa10a7e9c65574a6a15f808691a31b5fc">                <input type="hidden" name="acao" value="atualizar">
+                <input type="hidden" name="csrf_token" value="dacaccf6d8362a80e2c3b49537047d3430268290a572f5e6239ad1d62c4d8167">                <input type="hidden" name="acao" value="atualizar">
                 <label for="nome">Nome</label>
                 <input type="text" name="nome" id="nome" maxlength="100" value="Cliente Demo" required>
                 <label for="email">Email</label>
@@ -69,7 +69,7 @@
 
             <hr>
             <form method="post">
-                <input type="hidden" name="csrf_token" value="25ff30e9705737a52fb27c8d9a26b83aa10a7e9c65574a6a15f808691a31b5fc">                <input type="hidden" name="acao" value="alterar_pass">
+                <input type="hidden" name="csrf_token" value="dacaccf6d8362a80e2c3b49537047d3430268290a572f5e6239ad1d62c4d8167">                <input type="hidden" name="acao" value="alterar_pass">
                 <label for="pass_atual">Alterar palavra-passe</label>
                 <input type="password" name="pass_atual" id="pass_atual" placeholder="Palavra-passe atual" autocomplete="current-password" required>
                 <input type="password" name="nova_pass" placeholder="Nova palavra-passe (mín. 8 caracteres)" minlength="8" autocomplete="new-password" required>
@@ -79,7 +79,7 @@
 
             <hr>
             <form method="post" onsubmit="return confirm('Tem a certeza que quer desativar a sua conta? Deixará de conseguir fazer login.');">
-                <input type="hidden" name="csrf_token" value="25ff30e9705737a52fb27c8d9a26b83aa10a7e9c65574a6a15f808691a31b5fc">                <input type="hidden" name="acao" value="desativar">
+                <input type="hidden" name="csrf_token" value="dacaccf6d8362a80e2c3b49537047d3430268290a572f5e6239ad1d62c4d8167">                <input type="hidden" name="acao" value="desativar">
                 <button type="submit" class="danger">Desativar conta</button>
             </form>
         </section>
@@ -93,7 +93,7 @@
                                 <span class="estado estado-pendente">pendente</span><br>
                                 Sessão em Estúdio                                                            </div>
                                                             <form method="post" onsubmit="return confirm('Cancelar esta reserva?');">
-                                    <input type="hidden" name="csrf_token" value="25ff30e9705737a52fb27c8d9a26b83aa10a7e9c65574a6a15f808691a31b5fc">                                    <input type="hidden" name="acao" value="cancelar_reserva">
+                                    <input type="hidden" name="csrf_token" value="dacaccf6d8362a80e2c3b49537047d3430268290a572f5e6239ad1d62c4d8167">                                    <input type="hidden" name="acao" value="cancelar_reserva">
                                     <input type="hidden" name="reserva_id" value="4">
                                     <button type="submit" class="btn btn-perigo btn-pequeno">Cancelar</button>
                                 </form>
@@ -104,7 +104,7 @@
                                 <span class="estado estado-confirmada">confirmada</span><br>
                                 Sessão em Estúdio                                <br><small>Sessão de retrato de família (4 pessoas).</small>                            </div>
                                                             <form method="post" onsubmit="return confirm('Cancelar esta reserva?');">
-                                    <input type="hidden" name="csrf_token" value="25ff30e9705737a52fb27c8d9a26b83aa10a7e9c65574a6a15f808691a31b5fc">                                    <input type="hidden" name="acao" value="cancelar_reserva">
+                                    <input type="hidden" name="csrf_token" value="dacaccf6d8362a80e2c3b49537047d3430268290a572f5e6239ad1d62c4d8167">                                    <input type="hidden" name="acao" value="cancelar_reserva">
                                     <input type="hidden" name="reserva_id" value="1">
                                     <button type="submit" class="btn btn-perigo btn-pequeno">Cancelar</button>
                                 </form>
@@ -165,6 +165,6 @@
     </footer>
 </div><!-- /.wrapper -->
 
-<script src="js/demo.js" data-base=""></script>
+<script src="js/demo.js" data-base="" data-vista="visitante"></script>
 </body>
 </html>

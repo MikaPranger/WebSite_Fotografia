@@ -4,8 +4,12 @@ Site para uma fotógrafa profissional: portefólio, serviços, reservas de sess�
 back-office para gerir tudo. Projeto de Aptidão Profissional (PAP).
 
 **Demonstração online:** _(link do GitHub Pages)_
-A demo é uma cópia estática do site. Pode navegar por todas as páginas, incluindo o back-office,
-mas os formulários não guardam dados, porque o GitHub Pages não executa PHP.
+A demo é uma cópia estática do site e os formulários não guardam dados, porque o GitHub Pages
+não executa PHP. Uma faixa no fundo da página permite mudar entre as três vistas:
+
+- **Visitante:** o site público, tal como um cliente o vê.
+- **Como administrador:** o site público com sessão de administrador, com o link Admin no menu, os botões para adicionar e apagar imagens e serviços e o calendário com as reservas de todos os clientes.
+- **Back-office:** o painel de gestão (reservas, utilizadores, serviços, galeria e mensagens).
 
 ## Funcionalidades
 
