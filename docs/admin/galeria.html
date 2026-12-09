@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Galeria — Back-Office</title>
+    <link rel="icon" type="image/png" href="../imagens/favicon.png">
+    <link rel="stylesheet" href="css/admin.css?v=1796836075">
+    <script src="js/admin.js?v=1796836075" defer></script>
+            <script src="js/galeria_admin.js?v=1796836231" defer></script>
+    </head>
+<body>
+<div class="admin-layout">
+    <aside class="admin-sidebar" id="admin-sidebar">
+        <a href="index.html" class="admin-marca">
+            <img src="../imagens/logo_josefinasilva_transparente_branco.png" alt="Josefina Silva Photography">
+            <span>Back-Office</span>
+        </a>
+        <nav>
+                            <a href="index.html">
+                    <span class="icone">📊</span> Painel                                    </a>
+                            <a href="reservas.html">
+                    <span class="icone">📅</span> Reservas                    <span class="contador">3</span>                </a>
+                            <a href="utilizadores.html">
+                    <span class="icone">👤</span> Utilizadores                                    </a>
+                            <a href="servicos.html">
+                    <span class="icone">📷</span> Serviços                                    </a>
+                            <a href="galeria.html" class="ativo">
+                    <span class="icone">🖼️</span> Galeria                                    </a>
+                            <a href="mensagens.html">
+                    <span class="icone">✉️</span> Mensagens                    <span class="contador">2</span>                </a>
+                    </nav>
+        <div class="admin-sidebar-rodape">
+            <a href="../index.html">← Ver o site</a>
+            <a href="../index.html">Terminar sessão</a>
+        </div>
+    </aside>
+
+    <div class="admin-principal">
+        <header class="admin-topo">
+            <button type="button" class="admin-menu-btn" id="admin-menu-btn" aria-label="Menu">☰</button>
+            <h1>Galeria</h1>
+            <span class="admin-utilizador">👤 Administrador</span>
+        </header>
+        <main class="admin-conteudo">
+
+<div class="barra">
+    <button type="button" class="btn btn-sucesso" data-abrir-modal="modal-upload">+ Adicionar imagem</button>
+    <span class="dica direita">Arraste os cartões para mudar a ordem. As imagens marcadas aparecem no slideshow da página inicial.</span>
+</div>
+
+    <form method="post" id="form-galeria">
+        <input type="hidden" name="csrf_token" value="3281fddfa65d9435078dbf1697ac71da03a6520afebdb6265416b8cdb4d00baf">        <div class="galeria-admin" id="lista-galeria">
+                            <div class="slide-card selected" draggable="true">
+                    <span class="pega" title="Arrastar">⠿ arrastar</span>
+                    <img src="../admin/imagens_galeria/casamento_patricia_pedro.jpg" alt="">
+                    <input type="hidden" name="ids[]" value="1">
+                    <label>Título
+                        <input type="text" name="titulo[]" maxlength="100" value="Patrícia &amp; Pedro">
+                    </label>
+                    <label>
+                        <input type="checkbox" class="chk-mostrar" name="mostrar[]" value="1" checked>
+                        Mostrar no slideshow
+                    </label>
+                    <label>Frase no slideshow
+                        <input type="text" name="titulo_homepage[]" maxlength="150" value="Casamentos que contam histórias" placeholder="(usa o título)">
+                    </label>
+                    <div class="rodape-card">
+                        <span class="dica">Posição <strong class="pos">1</strong></span>
+                        <button type="submit" form="eliminar-1" class="btn btn-perigo btn-pequeno" data-confirmar="Eliminar esta imagem?">Eliminar</button>
+                    </div>
+                </div>
+                            <div class="slide-card selected" draggable="true">
+                    <span class="pega" title="Arrastar">⠿ arrastar</span>
+                    <img src="../admin/imagens_galeria/aprilia_rs660.jpg" alt="">
+                    <input type="hidden" name="ids[]" value="2">
+                    <label>Título
+                        <input type="text" name="titulo[]" maxlength="100" value="Aprilia RS 660">
+                    </label>
+                    <label>
+                        <input type="checkbox" class="chk-mostrar" name="mostrar[]" value="2" checked>
+                        Mostrar no slideshow
+                    </label>
+                    <label>Frase no slideshow
+                        <input type="text" name="titulo_homepage[]" maxlength="150" value="Cada detalhe, eternizado" placeholder="(usa o título)">
+                    </label>
+                    <div class="rodape-card">
+                        <span class="dica">Posição <strong class="pos">2</strong></span>
+                        <button type="submit" form="eliminar-2" class="btn btn-perigo btn-pequeno" data-confirmar="Eliminar esta imagem?">Eliminar</button>
+                    </div>
+                </div>
+                            <div class="slide-card selected" draggable="true">
+                    <span class="pega" title="Arrastar">⠿ arrastar</span>
+                    <img src="../admin/imagens_galeria/aliancas.jpg" alt="">
+                    <input type="hidden" name="ids[]" value="3">
+                    <label>Título
+                        <input type="text" name="titulo[]" maxlength="100" value="Alianças">
+                    </label>
+                    <label>
+                        <input type="checkbox" class="chk-mostrar" name="mostrar[]" value="3" checked>
+                        Mostrar no slideshow
+                    </label>
+                    <label>Frase no slideshow
+                        <input type="text" name="titulo_homepage[]" maxlength="150" value="Momentos para recordar" placeholder="(usa o título)">
+                    </label>
+                    <div class="rodape-card">
+                        <span class="dica">Posição <strong class="pos">3</strong></span>
+                        <button type="submit" form="eliminar-3" class="btn btn-perigo btn-pequeno" data-confirmar="Eliminar esta imagem?">Eliminar</button>
+                    </div>
+                </div>
+                    </div>
+        <div class="botoes" style="margin-top:20px;">
+            <button type="submit" class="btn">Guardar alterações</button>
+        </div>
+    </form>
+
+                <form method="post" action="#" id="eliminar-1" hidden>
+            <input type="hidden" name="csrf_token" value="3281fddfa65d9435078dbf1697ac71da03a6520afebdb6265416b8cdb4d00baf">            <input type="hidden" name="id" value="1">
+            <input type="hidden" name="voltar" value="galeria">
+        </form>
+            <form method="post" action="#" id="eliminar-2" hidden>
+            <input type="hidden" name="csrf_token" value="3281fddfa65d9435078dbf1697ac71da03a6520afebdb6265416b8cdb4d00baf">            <input type="hidden" name="id" value="2">
+            <input type="hidden" name="voltar" value="galeria">
+        </form>
+            <form method="post" action="#" id="eliminar-3" hidden>
+            <input type="hidden" name="csrf_token" value="3281fddfa65d9435078dbf1697ac71da03a6520afebdb6265416b8cdb4d00baf">            <input type="hidden" name="id" value="3">
+            <input type="hidden" name="voltar" value="galeria">
+        </form>
+    
+<section class="painel" style="margin-top:32px;">
+    <h2>Imagens dos serviços</h2>
+            <div class="galeria-admin">
+                            <div class="slide-card">
+                    <img src="../admin/imagens_galeria/casamento_patricia_pedro.jpg" alt="">
+                    <div class="rodape-card">
+                        <strong>Casamentos</strong>
+                        <form method="post" action="#">
+                            <input type="hidden" name="csrf_token" value="3281fddfa65d9435078dbf1697ac71da03a6520afebdb6265416b8cdb4d00baf">                            <input type="hidden" name="id" value="4">
+                            <input type="hidden" name="voltar" value="galeria">
+                            <button type="submit" class="btn btn-perigo btn-pequeno" data-confirmar="Eliminar esta imagem?">Eliminar</button>
+                        </form>
+                    </div>
+                </div>
+                            <div class="slide-card">
+                    <img src="../admin/imagens_galeria/aliancas.jpg" alt="">
+                    <div class="rodape-card">
+                        <strong>Casamentos</strong>
+                        <form method="post" action="#">
+                            <input type="hidden" name="csrf_token" value="3281fddfa65d9435078dbf1697ac71da03a6520afebdb6265416b8cdb4d00baf">                            <input type="hidden" name="id" value="5">
+                            <input type="hidden" name="voltar" value="galeria">
+                            <button type="submit" class="btn btn-perigo btn-pequeno" data-confirmar="Eliminar esta imagem?">Eliminar</button>
+                        </form>
+                    </div>
+                </div>
+                    </div>
+    </section>
+
+<div class="modal-bg" id="modal-upload">
+    <form method="post" enctype="multipart/form-data" action="#" class="form-admin">
+        <button type="button" class="modal-fechar" aria-label="Fechar">&times;</button>
+        <h2 style="margin-top:0;">Adicionar imagem</h2>
+        <input type="hidden" name="csrf_token" value="3281fddfa65d9435078dbf1697ac71da03a6520afebdb6265416b8cdb4d00baf">        <input type="hidden" name="voltar" value="galeria">
+        <label for="titulo">Título</label>
+        <input type="text" name="titulo" id="titulo" maxlength="100" required>
+        <label for="servico_id">Destino</label>
+        <select name="servico_id" id="servico_id">
+            <option value="0">Galeria pública</option>
+                            <option value="3">Serviço: Batizados e Eventos</option>
+                            <option value="1">Serviço: Casamentos</option>
+                            <option value="2">Serviço: Sessão em Estúdio</option>
+                    </select>
+        <label for="imagem">Imagem</label>
+        <input type="file" name="imagem" id="imagem" accept="image/jpeg,image/png,image/webp" required>
+        <p class="ajuda">JPG, PNG ou WEBP, até 8 MB.</p>
+        <div class="botoes"><button type="submit" class="btn">Carregar</button></div>
+    </form>
+</div>
+
+        </main>
+    </div>
+</div>
+<script src="../js/demo.js" data-base="../"></script>
+</body>
+</html>

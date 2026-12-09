@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Reservas — Back-Office</title>
+    <link rel="icon" type="image/png" href="../imagens/favicon.png">
+    <link rel="stylesheet" href="css/admin.css?v=1796836075">
+    <script src="js/admin.js?v=1796836075" defer></script>
+    </head>
+<body>
+<div class="admin-layout">
+    <aside class="admin-sidebar" id="admin-sidebar">
+        <a href="index.html" class="admin-marca">
+            <img src="../imagens/logo_josefinasilva_transparente_branco.png" alt="Josefina Silva Photography">
+            <span>Back-Office</span>
+        </a>
+        <nav>
+                            <a href="index.html">
+                    <span class="icone">📊</span> Painel                                    </a>
+                            <a href="reservas.html" class="ativo">
+                    <span class="icone">📅</span> Reservas                    <span class="contador">3</span>                </a>
+                            <a href="utilizadores.html">
+                    <span class="icone">👤</span> Utilizadores                                    </a>
+                            <a href="servicos.html">
+                    <span class="icone">📷</span> Serviços                                    </a>
+                            <a href="galeria.html">
+                    <span class="icone">🖼️</span> Galeria                                    </a>
+                            <a href="mensagens.html">
+                    <span class="icone">✉️</span> Mensagens                    <span class="contador">2</span>                </a>
+                    </nav>
+        <div class="admin-sidebar-rodape">
+            <a href="../index.html">← Ver o site</a>
+            <a href="../index.html">Terminar sessão</a>
+        </div>
+    </aside>
+
+    <div class="admin-principal">
+        <header class="admin-topo">
+            <button type="button" class="admin-menu-btn" id="admin-menu-btn" aria-label="Menu">☰</button>
+            <h1>Reservas</h1>
+            <span class="admin-utilizador">👤 Administrador</span>
+        </header>
+        <main class="admin-conteudo">
+
+<div class="barra">
+    <form method="get">
+        <input type="search" name="q" value="" placeholder="Cliente, email ou serviço">
+        <select name="estado">
+            <option value="">Todos os estados</option>
+                            <option value="pendente" >Pendente</option>
+                            <option value="confirmada" >Confirmada</option>
+                            <option value="cancelada" >Cancelada</option>
+                    </select>
+        <select name="periodo">
+            <option value="futuras" selected>Futuras</option>
+            <option value="passadas" >Passadas</option>
+            <option value="todas" >Todas</option>
+        </select>
+        <label style="display:flex;gap:4px;align-items:center;font-size:.9rem;">
+            <input type="checkbox" name="arquivadas" value="1" > Arquivadas
+        </label>
+        <button type="submit" class="btn">Filtrar</button>
+        <a href="reservas.html" class="btn btn-secundario">Limpar</a>
+    </form>
+</div>
+
+<div class="tabela-wrap" style="margin-bottom:28px;">
+    <table class="tabela">
+        <tr><th>Data</th><th>Hora</th><th>Cliente</th><th>Serviço</th><th>Detalhes</th><th>Estado</th><th>Ações</th></tr>
+                            <tr class="">
+                <td>15/12/2026</td>
+                <td>11:00</td>
+                <td>
+                    Cliente Demo<br>
+                    <small><a href="mailto:cliente@exemplo.pt">cliente@exemplo.pt</a> · 934567890</small>
+                </td>
+                <td>Sessão em Estúdio</td>
+                <td><small>Sessão de retrato de família (4 pessoas).</small></td>
+                <td><span class="etiqueta confirmada">confirmada</span></td>
+                <td>
+                    <div class="acoes">
+                                                                                                                                        <form method="post">
+                                    <input type="hidden" name="csrf_token" value="3281fddfa65d9435078dbf1697ac71da03a6520afebdb6265416b8cdb4d00baf">                                    <input type="hidden" name="id" value="1">
+                                    <input type="hidden" name="acao" value="cancelada">
+                                    <input type="hidden" name="voltar_query" value="periodo=futuras&amp;mes=2026-12">
+                                    <button type="submit" class="btn btn-perigo btn-pequeno" data-confirmar="Cancelar esta reserva?">Cancelar</button>
+                                </form>
+                                                                            <a href="#demo" class="btn btn-secundario btn-pequeno">Editar</a>
+                    </div>
+                </td>
+            </tr>
+                    <tr class="">
+                <td>19/12/2026</td>
+                <td>10:00</td>
+                <td>
+                    Ana Ribeiro<br>
+                    <small><a href="mailto:ana.ribeiro@exemplo.pt">ana.ribeiro@exemplo.pt</a> · 912345678</small>
+                </td>
+                <td>Casamentos</td>
+                <td><small>Casamento na Quinta do Lago, cerimónia às 15h.</small></td>
+                <td><span class="etiqueta confirmada">confirmada</span></td>
+                <td>
+                    <div class="acoes">
+                                                                                                                                        <form method="post">
+                                    <input type="hidden" name="csrf_token" value="3281fddfa65d9435078dbf1697ac71da03a6520afebdb6265416b8cdb4d00baf">                                    <input type="hidden" name="id" value="2">
+                                    <input type="hidden" name="acao" value="cancelada">
+                                    <input type="hidden" name="voltar_query" value="periodo=futuras&amp;mes=2026-12">
+                                    <button type="submit" class="btn btn-perigo btn-pequeno" data-confirmar="Cancelar esta reserva?">Cancelar</button>
+                                </form>
+                                                                            <a href="#demo" class="btn btn-secundario btn-pequeno">Editar</a>
+                    </div>
+                </td>
+            </tr>
+                    <tr class="">
+                <td>19/12/2026</td>
+                <td>15:00</td>
+                <td>
+                    Tiago Moreira<br>
+                    <small><a href="mailto:tiago.moreira@exemplo.pt">tiago.moreira@exemplo.pt</a> · 965432187</small>
+                </td>
+                <td>Batizados e Eventos</td>
+                <td><small>Batizado da Leonor.</small></td>
+                <td><span class="etiqueta pendente">pendente</span></td>
+                <td>
+                    <div class="acoes">
+                                                                                    <form method="post">
+                                    <input type="hidden" name="csrf_token" value="3281fddfa65d9435078dbf1697ac71da03a6520afebdb6265416b8cdb4d00baf">                                    <input type="hidden" name="id" value="3">
+                                    <input type="hidden" name="acao" value="confirmada">
+                                    <input type="hidden" name="voltar_query" value="periodo=futuras&amp;mes=2026-12">
+                                    <button type="submit" class="btn btn-sucesso btn-pequeno">Confirmar</button>
+                                </form>
+                                                                                                                <form method="post">
+                                    <input type="hidden" name="csrf_token" value="3281fddfa65d9435078dbf1697ac71da03a6520afebdb6265416b8cdb4d00baf">                                    <input type="hidden" name="id" value="3">
+                                    <input type="hidden" name="acao" value="cancelada">
+                                    <input type="hidden" name="voltar_query" value="periodo=futuras&amp;mes=2026-12">
+                                    <button type="submit" class="btn btn-perigo btn-pequeno" data-confirmar="Cancelar esta reserva?">Cancelar</button>
+                                </form>
+                                                                            <a href="#demo" class="btn btn-secundario btn-pequeno">Editar</a>
+                    </div>
+                </td>
+            </tr>
+                    <tr class="">
+                <td>22/12/2026</td>
+                <td>12:00</td>
+                <td>
+                    Ana Ribeiro<br>
+                    <small><a href="mailto:ana.ribeiro@exemplo.pt">ana.ribeiro@exemplo.pt</a> · 912345678</small>
+                </td>
+                <td>Batizados e Eventos</td>
+                <td><small>Jantar de empresa.</small></td>
+                <td><span class="etiqueta cancelada">cancelada</span></td>
+                <td>
+                    <div class="acoes">
+                                                                                    <form method="post">
+                                    <input type="hidden" name="csrf_token" value="3281fddfa65d9435078dbf1697ac71da03a6520afebdb6265416b8cdb4d00baf">                                    <input type="hidden" name="id" value="7">
+                                    <input type="hidden" name="acao" value="confirmada">
+                                    <input type="hidden" name="voltar_query" value="periodo=futuras&amp;mes=2026-12">
+                                    <button type="submit" class="btn btn-sucesso btn-pequeno">Confirmar</button>
+                                </form>
+                                                                                                                                <a href="#demo" class="btn btn-secundario btn-pequeno">Editar</a>
+                    </div>
+                </td>
+            </tr>
+                    <tr class="">
+                <td>08/01/2027</td>
+                <td>17:00</td>
+                <td>
+                    Cliente Demo<br>
+                    <small><a href="mailto:cliente@exemplo.pt">cliente@exemplo.pt</a> · 934567890</small>
+                </td>
+                <td>Sessão em Estúdio</td>
+                <td><small></small></td>
+                <td><span class="etiqueta pendente">pendente</span></td>
+                <td>
+                    <div class="acoes">
+                                                                                    <form method="post">
+                                    <input type="hidden" name="csrf_token" value="3281fddfa65d9435078dbf1697ac71da03a6520afebdb6265416b8cdb4d00baf">                                    <input type="hidden" name="id" value="4">
+                                    <input type="hidden" name="acao" value="confirmada">
+                                    <input type="hidden" name="voltar_query" value="periodo=futuras&amp;mes=2026-12">
+                                    <button type="submit" class="btn btn-sucesso btn-pequeno">Confirmar</button>
+                                </form>
+                                                                                                                <form method="post">
+                                    <input type="hidden" name="csrf_token" value="3281fddfa65d9435078dbf1697ac71da03a6520afebdb6265416b8cdb4d00baf">                                    <input type="hidden" name="id" value="4">
+                                    <input type="hidden" name="acao" value="cancelada">
+                                    <input type="hidden" name="voltar_query" value="periodo=futuras&amp;mes=2026-12">
+                                    <button type="submit" class="btn btn-perigo btn-pequeno" data-confirmar="Cancelar esta reserva?">Cancelar</button>
+                                </form>
+                                                                            <a href="#demo" class="btn btn-secundario btn-pequeno">Editar</a>
+                    </div>
+                </td>
+            </tr>
+                    <tr class="">
+                <td>14/01/2027</td>
+                <td>14:00</td>
+                <td>
+                    Ana Ribeiro<br>
+                    <small><a href="mailto:ana.ribeiro@exemplo.pt">ana.ribeiro@exemplo.pt</a> · 912345678</small>
+                </td>
+                <td>Sessão em Estúdio</td>
+                <td><small>Sessão de noivado.</small></td>
+                <td><span class="etiqueta pendente">pendente</span></td>
+                <td>
+                    <div class="acoes">
+                                                                                    <form method="post">
+                                    <input type="hidden" name="csrf_token" value="3281fddfa65d9435078dbf1697ac71da03a6520afebdb6265416b8cdb4d00baf">                                    <input type="hidden" name="id" value="5">
+                                    <input type="hidden" name="acao" value="confirmada">
+                                    <input type="hidden" name="voltar_query" value="periodo=futuras&amp;mes=2026-12">
+                                    <button type="submit" class="btn btn-sucesso btn-pequeno">Confirmar</button>
+                                </form>
+                                                                                                                <form method="post">
+                                    <input type="hidden" name="csrf_token" value="3281fddfa65d9435078dbf1697ac71da03a6520afebdb6265416b8cdb4d00baf">                                    <input type="hidden" name="id" value="5">
+                                    <input type="hidden" name="acao" value="cancelada">
+                                    <input type="hidden" name="voltar_query" value="periodo=futuras&amp;mes=2026-12">
+                                    <button type="submit" class="btn btn-perigo btn-pequeno" data-confirmar="Cancelar esta reserva?">Cancelar</button>
+                                </form>
+                                                                            <a href="#demo" class="btn btn-secundario btn-pequeno">Editar</a>
+                    </div>
+                </td>
+            </tr>
+            </table>
+</div>
+
+<section class="painel">
+    <div class="cal-cabecalho">
+        <a class="btn btn-secundario btn-pequeno" href="?mes=2026-11">‹ Anterior</a>
+        <strong>Dezembro 2026</strong>
+        <a class="btn btn-secundario btn-pequeno" href="?mes=2027-01">Seguinte ›</a>
+    </div>
+    <table class="cal">
+        <tr><th>Dom</th><th>Seg</th><th>Ter</th><th>Qua</th><th>Qui</th><th>Sex</th><th>Sáb</th></tr>
+        <tr><td class="vazio"></td><td class="vazio"></td><td><span class="dia">1</span></td><td><span class="dia">2</span></td><td><span class="dia">3</span></td><td><span class="dia">4</span></td><td><span class="dia">5</span></td></tr><tr><td><span class="dia">6</span></td><td><span class="dia">7</span></td><td><span class="dia">8</span></td><td class="hoje"><span class="dia">9</span></td><td><span class="dia">10</span></td><td><span class="dia">11</span></td><td><span class="dia">12</span></td></tr><tr><td><span class="dia">13</span></td><td><span class="dia">14</span></td><td><span class="dia">15</span><a class="evento confirmada" href="#demo" title="11:00 · Sessão em Estúdio · Cliente Demo (confirmada)">11:00 Cliente Demo</a></td><td><span class="dia">16</span></td><td><span class="dia">17</span></td><td><span class="dia">18</span></td><td><span class="dia">19</span><a class="evento confirmada" href="#demo" title="10:00 · Casamentos · Ana Ribeiro (confirmada)">10:00 Ana Ribeiro</a><a class="evento pendente" href="#demo" title="15:00 · Batizados e Eventos · Tiago Moreira (pendente)">15:00 Tiago Moreira</a></td></tr><tr><td><span class="dia">20</span></td><td><span class="dia">21</span></td><td><span class="dia">22</span><a class="evento cancelada" href="#demo" title="12:00 · Batizados e Eventos · Ana Ribeiro (cancelada)">12:00 Ana Ribeiro</a></td><td><span class="dia">23</span></td><td><span class="dia">24</span></td><td><span class="dia">25</span></td><td><span class="dia">26</span></td></tr><tr><td><span class="dia">27</span></td><td><span class="dia">28</span></td><td><span class="dia">29</span></td><td><span class="dia">30</span></td><td><span class="dia">31</span></td><td class="vazio"></td><td class="vazio"></td></tr>    </table>
+</section>
+
+        </main>
+    </div>
+</div>
+<script src="../js/demo.js" data-base="../"></script>
+</body>
+</html>

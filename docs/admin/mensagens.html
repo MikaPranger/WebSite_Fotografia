@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Mensagens — Back-Office</title>
+    <link rel="icon" type="image/png" href="../imagens/favicon.png">
+    <link rel="stylesheet" href="css/admin.css?v=1796836075">
+    <script src="js/admin.js?v=1796836075" defer></script>
+    </head>
+<body>
+<div class="admin-layout">
+    <aside class="admin-sidebar" id="admin-sidebar">
+        <a href="index.html" class="admin-marca">
+            <img src="../imagens/logo_josefinasilva_transparente_branco.png" alt="Josefina Silva Photography">
+            <span>Back-Office</span>
+        </a>
+        <nav>
+                            <a href="index.html">
+                    <span class="icone">📊</span> Painel                                    </a>
+                            <a href="reservas.html">
+                    <span class="icone">📅</span> Reservas                    <span class="contador">3</span>                </a>
+                            <a href="utilizadores.html">
+                    <span class="icone">👤</span> Utilizadores                                    </a>
+                            <a href="servicos.html">
+                    <span class="icone">📷</span> Serviços                                    </a>
+                            <a href="galeria.html">
+                    <span class="icone">🖼️</span> Galeria                                    </a>
+                            <a href="mensagens.html" class="ativo">
+                    <span class="icone">✉️</span> Mensagens                    <span class="contador">2</span>                </a>
+                    </nav>
+        <div class="admin-sidebar-rodape">
+            <a href="../index.html">← Ver o site</a>
+            <a href="../index.html">Terminar sessão</a>
+        </div>
+    </aside>
+
+    <div class="admin-principal">
+        <header class="admin-topo">
+            <button type="button" class="admin-menu-btn" id="admin-menu-btn" aria-label="Menu">☰</button>
+            <h1>Mensagens</h1>
+            <span class="admin-utilizador">👤 Administrador</span>
+        </header>
+        <main class="admin-conteudo">
+
+
+    <article class="mensagem nao-lida">
+        <div class="cabecalho">
+            <strong>Marta Sousa</strong>
+            <a href="mailto:marta.sousa@exemplo.pt?subject=Re%3A%20contacto%20pelo%20site">marta.sousa@exemplo.pt</a>
+            <span class="etiqueta pendente">Nova</span>            <span class="data">08/12/2026 18:42</span>
+        </div>
+        <p class="texto">Olá! Gostaria de saber se fazem sessões fotográficas ao ar livre e qual o preço para uma família de 5 pessoas.</p>
+        <div class="acoes">
+            <a class="btn btn-pequeno" href="mailto:marta.sousa@exemplo.pt?subject=Re%3A%20contacto%20pelo%20site">Responder por email</a>
+            <form method="post">
+                <input type="hidden" name="csrf_token" value="3281fddfa65d9435078dbf1697ac71da03a6520afebdb6265416b8cdb4d00baf">                <input type="hidden" name="id" value="1">
+                <input type="hidden" name="acao" value="lida">
+                <button type="submit" class="btn btn-secundario btn-pequeno">Marcar como lida</button>
+            </form>
+            <form method="post">
+                <input type="hidden" name="csrf_token" value="3281fddfa65d9435078dbf1697ac71da03a6520afebdb6265416b8cdb4d00baf">                <input type="hidden" name="id" value="1">
+                <input type="hidden" name="acao" value="eliminar">
+                <button type="submit" class="btn btn-perigo btn-pequeno" data-confirmar="Eliminar esta mensagem?">Eliminar</button>
+            </form>
+        </div>
+    </article>
+    <article class="mensagem nao-lida">
+        <div class="cabecalho">
+            <strong>Rui Fernandes</strong>
+            <a href="mailto:rui.fernandes@exemplo.pt?subject=Re%3A%20contacto%20pelo%20site">rui.fernandes@exemplo.pt</a>
+            <span class="etiqueta pendente">Nova</span>            <span class="data">07/12/2026 10:15</span>
+        </div>
+        <p class="texto">Bom dia, ainda têm disponibilidade para um casamento em junho de 2027? Obrigado.</p>
+        <div class="acoes">
+            <a class="btn btn-pequeno" href="mailto:rui.fernandes@exemplo.pt?subject=Re%3A%20contacto%20pelo%20site">Responder por email</a>
+            <form method="post">
+                <input type="hidden" name="csrf_token" value="3281fddfa65d9435078dbf1697ac71da03a6520afebdb6265416b8cdb4d00baf">                <input type="hidden" name="id" value="2">
+                <input type="hidden" name="acao" value="lida">
+                <button type="submit" class="btn btn-secundario btn-pequeno">Marcar como lida</button>
+            </form>
+            <form method="post">
+                <input type="hidden" name="csrf_token" value="3281fddfa65d9435078dbf1697ac71da03a6520afebdb6265416b8cdb4d00baf">                <input type="hidden" name="id" value="2">
+                <input type="hidden" name="acao" value="eliminar">
+                <button type="submit" class="btn btn-perigo btn-pequeno" data-confirmar="Eliminar esta mensagem?">Eliminar</button>
+            </form>
+        </div>
+    </article>
+    <article class="mensagem">
+        <div class="cabecalho">
+            <strong>Carla Mendes</strong>
+            <a href="mailto:carla.mendes@exemplo.pt?subject=Re%3A%20contacto%20pelo%20site">carla.mendes@exemplo.pt</a>
+                        <span class="data">28/11/2026 21:03</span>
+        </div>
+        <p class="texto">Muito obrigada pelas fotografias do batizado, ficaram lindas!</p>
+        <div class="acoes">
+            <a class="btn btn-pequeno" href="mailto:carla.mendes@exemplo.pt?subject=Re%3A%20contacto%20pelo%20site">Responder por email</a>
+            <form method="post">
+                <input type="hidden" name="csrf_token" value="3281fddfa65d9435078dbf1697ac71da03a6520afebdb6265416b8cdb4d00baf">                <input type="hidden" name="id" value="3">
+                <input type="hidden" name="acao" value="nao_lida">
+                <button type="submit" class="btn btn-secundario btn-pequeno">Marcar como não lida</button>
+            </form>
+            <form method="post">
+                <input type="hidden" name="csrf_token" value="3281fddfa65d9435078dbf1697ac71da03a6520afebdb6265416b8cdb4d00baf">                <input type="hidden" name="id" value="3">
+                <input type="hidden" name="acao" value="eliminar">
+                <button type="submit" class="btn btn-perigo btn-pequeno" data-confirmar="Eliminar esta mensagem?">Eliminar</button>
+            </form>
+        </div>
+    </article>
+
+        </main>
+    </div>
+</div>
+<script src="../js/demo.js" data-base="../"></script>
+</body>
+</html>

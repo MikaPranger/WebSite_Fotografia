@@ -1,0 +1,82 @@
+/* Página "Minha Conta" */
+
+.conta-grelha {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 28px;
+    width: min(1000px, calc(100% - 32px));
+    margin: 40px auto 60px;
+    align-items: start;
+    flex: 1 0 auto;
+}
+
+.user-page-box {
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 8px 32px rgba(0,0,0,.3);
+    padding: 30px 26px 24px;
+    color: #222;
+}
+.user-page-box h2 {
+    color: #25609e;
+    text-align: center;
+    margin: 0 0 6px;
+    letter-spacing: 1px;
+}
+.conta-desde { text-align: center; color: #888; margin: 0 0 16px; font-size: .9rem; }
+.user-page-box hr { border: 0; border-top: 1px solid #e5e7eb; margin: 24px 0; }
+.user-page-box label { font-weight: 600; margin-top: 12px; display: block; }
+.user-page-box input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 4px;
+    border-radius: 6px;
+    border: 1px solid #c2c7ce;
+    background: #f8fafc;
+    margin-bottom: 8px;
+    font-size: 1rem;
+    font-family: inherit;
+}
+.user-page-box form > button {
+    background: #25609e;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 11px 0;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 8px;
+    width: 100%;
+    transition: background .2s;
+}
+.user-page-box form > button:hover { background: #17406a; }
+.user-page-box form > button.danger { background: #d7263d; }
+.user-page-box form > button.danger:hover { background: #a81e2e; }
+.user-page-box form > button.btn-pequeno { width: auto; padding: 6px 12px; font-size: .9rem; margin: 0; }
+
+.minhas-reservas { list-style: none; padding: 0; margin: 0 0 20px; }
+.minhas-reservas li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid #eee;
+    line-height: 1.5;
+}
+.minhas-reservas li.passada { opacity: .55; }
+.minhas-reservas small { color: #666; }
+
+.estado {
+    font-size: .75rem;
+    font-weight: 700;
+    border-radius: 4px;
+    padding: 1px 6px;
+    margin-left: 6px;
+    text-transform: capitalize;
+    color: #fff;
+}
+.estado-pendente { background: #f1c40f; color: #222; }
+.estado-confirmada { background: #27ae60; }
+.estado-cancelada { background: #e74c3c; }

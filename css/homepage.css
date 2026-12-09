@@ -1,0 +1,102 @@
+/* Página inicial — slideshow em ecrã inteiro */
+
+#slideshow-home {
+    background-attachment: scroll;
+    transition: background-image .6s ease-in-out;
+}
+
+.slideshow-area {
+    position: relative;
+    flex: 1 0 auto;
+    min-height: calc(100vh - 130px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 80px;
+}
+
+.slide-fade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(0,0,0,.15), rgba(0,0,0,.45));
+    pointer-events: none;
+    transition: background-color .35s;
+}
+.slide-fade.a-trocar { background-color: rgba(0,0,0,.6); }
+
+.slide-centro {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: #fff;
+}
+
+.slide-titulo {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-weight: 300;
+    font-size: clamp(1.8rem, 4.5vw, 3.4rem);
+    letter-spacing: 3px;
+    text-shadow: 0 2px 16px rgba(0,0,0,.6);
+    margin: 0 0 28px;
+    transition: opacity .35s;
+}
+.slide-titulo.a-trocar { opacity: 0; }
+
+.slide-cta {
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.8);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 500;
+    padding: 12px 30px;
+    backdrop-filter: blur(4px);
+}
+.slide-cta:hover { background: #fff; color: #111; }
+
+.slide-seta {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 3;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: 0;
+    background: rgba(0,0,0,.35);
+    color: #fff;
+    font-size: 2.4rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: background .2s;
+}
+.slide-seta:hover { background: rgba(0,0,0,.65); }
+.slide-seta-esq { left: 24px; }
+.slide-seta-dir { right: 24px; }
+
+.slide-pontos {
+    position: absolute;
+    left: 50%;
+    bottom: 28px;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 3;
+}
+.slide-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 0;
+    background: #fff;
+    opacity: .45;
+    cursor: pointer;
+    transition: opacity .3s, transform .3s;
+}
+.slide-dot.ativo { opacity: 1; transform: scale(1.15); }
+
+@media (max-width: 700px) {
+    .slideshow-area { padding: 40px 20px; min-height: 75vh; }
+    .slide-seta { width: 40px; height: 40px; font-size: 1.8rem; }
+    .slide-seta-esq { left: 8px; }
+    .slide-seta-dir { right: 8px; }
+}

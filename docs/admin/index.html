@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Painel — Back-Office</title>
+    <link rel="icon" type="image/png" href="../imagens/favicon.png">
+    <link rel="stylesheet" href="css/admin.css?v=1796836075">
+    <script src="js/admin.js?v=1796836075" defer></script>
+    </head>
+<body>
+<div class="admin-layout">
+    <aside class="admin-sidebar" id="admin-sidebar">
+        <a href="index.html" class="admin-marca">
+            <img src="../imagens/logo_josefinasilva_transparente_branco.png" alt="Josefina Silva Photography">
+            <span>Back-Office</span>
+        </a>
+        <nav>
+                            <a href="index.html" class="ativo">
+                    <span class="icone">📊</span> Painel                                    </a>
+                            <a href="reservas.html">
+                    <span class="icone">📅</span> Reservas                    <span class="contador">3</span>                </a>
+                            <a href="utilizadores.html">
+                    <span class="icone">👤</span> Utilizadores                                    </a>
+                            <a href="servicos.html">
+                    <span class="icone">📷</span> Serviços                                    </a>
+                            <a href="galeria.html">
+                    <span class="icone">🖼️</span> Galeria                                    </a>
+                            <a href="mensagens.html">
+                    <span class="icone">✉️</span> Mensagens                    <span class="contador">2</span>                </a>
+                    </nav>
+        <div class="admin-sidebar-rodape">
+            <a href="../index.html">← Ver o site</a>
+            <a href="../index.html">Terminar sessão</a>
+        </div>
+    </aside>
+
+    <div class="admin-principal">
+        <header class="admin-topo">
+            <button type="button" class="admin-menu-btn" id="admin-menu-btn" aria-label="Menu">☰</button>
+            <h1>Painel</h1>
+            <span class="admin-utilizador">👤 Administrador</span>
+        </header>
+        <main class="admin-conteudo">
+
+<div class="cartoes">
+    <a class="cartao destaque" href="reservas.html">
+        <div class="numero">3</div>
+        <div class="rotulo">Reservas por confirmar</div>
+    </a>
+    <a class="cartao" href="reservas.html">
+        <div class="numero">4</div>
+        <div class="rotulo">Reservas nos próximos 30 dias</div>
+    </a>
+    <a class="cartao" href="utilizadores.html">
+        <div class="numero">3</div>
+        <div class="rotulo">Clientes ativos</div>
+    </a>
+    <a class="cartao destaque" href="mensagens.html">
+        <div class="numero">2</div>
+        <div class="rotulo">Mensagens por ler</div>
+    </a>
+    <a class="cartao" href="servicos.html">
+        <div class="numero">3</div>
+        <div class="rotulo">Serviços ativos</div>
+    </a>
+    <a class="cartao" href="galeria.html">
+        <div class="numero">5</div>
+        <div class="rotulo">Imagens</div>
+    </a>
+</div>
+
+<section class="painel">
+    <h2>Próximas reservas</h2>
+    <div class="tabela-wrap">
+        <table class="tabela">
+            <tr><th>Data</th><th>Hora</th><th>Cliente</th><th>Serviço</th><th>Estado</th><th></th></tr>
+                                        <tr>
+                    <td>15/12/2026</td>
+                    <td>11:00</td>
+                    <td>Cliente Demo</td>
+                    <td>Sessão em Estúdio</td>
+                    <td><span class="etiqueta confirmada">confirmada</span></td>
+                    <td><a href="#demo" class="btn btn-secundario btn-pequeno">Abrir</a></td>
+                </tr>
+                            <tr>
+                    <td>19/12/2026</td>
+                    <td>10:00</td>
+                    <td>Ana Ribeiro</td>
+                    <td>Casamentos</td>
+                    <td><span class="etiqueta confirmada">confirmada</span></td>
+                    <td><a href="#demo" class="btn btn-secundario btn-pequeno">Abrir</a></td>
+                </tr>
+                            <tr>
+                    <td>19/12/2026</td>
+                    <td>15:00</td>
+                    <td>Tiago Moreira</td>
+                    <td>Batizados e Eventos</td>
+                    <td><span class="etiqueta pendente">pendente</span></td>
+                    <td><a href="#demo" class="btn btn-secundario btn-pequeno">Abrir</a></td>
+                </tr>
+                            <tr>
+                    <td>08/01/2027</td>
+                    <td>17:00</td>
+                    <td>Cliente Demo</td>
+                    <td>Sessão em Estúdio</td>
+                    <td><span class="etiqueta pendente">pendente</span></td>
+                    <td><a href="#demo" class="btn btn-secundario btn-pequeno">Abrir</a></td>
+                </tr>
+                            <tr>
+                    <td>14/01/2027</td>
+                    <td>14:00</td>
+                    <td>Ana Ribeiro</td>
+                    <td>Sessão em Estúdio</td>
+                    <td><span class="etiqueta pendente">pendente</span></td>
+                    <td><a href="#demo" class="btn btn-secundario btn-pequeno">Abrir</a></td>
+                </tr>
+                    </table>
+    </div>
+</section>
+
+        </main>
+    </div>
+</div>
+<script src="../js/demo.js" data-base="../"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+# Sistema / editores
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
+.claude/
+
+# Logs
+*.log
+
+# Imagens enviadas pelo back-office (exceto as de exemplo usadas no database.sql)
+admin/imagens_galeria/*
+!admin/imagens_galeria/.htaccess
+!admin/imagens_galeria/casamento_patricia_pedro.jpg
+!admin/imagens_galeria/aprilia_rs660.jpg
+!admin/imagens_galeria/aliancas.jpg

@@ -1,0 +1,158 @@
+/* Página de reservas — calendário */
+
+.calendar-container {
+    display: flex;
+    justify-content: center;
+    padding: 40px 16px 60px;
+    flex: 1 0 auto;
+}
+
+.calendar-box {
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 8px 40px rgba(0,0,0,.35);
+    padding: 36px 34px 28px;
+    width: 100%;
+    max-width: 900px;
+    color: #222;
+}
+
+.calendar-titulo {
+    margin: 0 0 6px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-size: 1.5rem;
+    text-align: center;
+}
+.calendar-ajuda { text-align: center; color: #555; margin: 0 0 24px; line-height: 1.5; }
+.calendar-ajuda a { color: #2980b9; font-weight: 600; }
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+.calendar-header button {
+    background: #2980b9;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    width: 44px;
+    height: 40px;
+    font-size: 1.6rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: background .2s, opacity .2s;
+}
+.calendar-header button:hover:not(:disabled) { background: #1a5a86; }
+.calendar-header button:disabled { opacity: .3; cursor: default; }
+#monthYear { font-size: 1.4rem; font-weight: 600; }
+
+.calendar-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 6px;
+    table-layout: fixed;
+}
+.calendar-table th {
+    color: #2f8ece;
+    font-weight: 600;
+    padding: 6px 0;
+    font-size: .95rem;
+}
+.calendar-table td {
+    height: 78px;
+    vertical-align: top;
+    text-align: left;
+    padding: 8px;
+    border-radius: 8px;
+    background: #f4f6f8;
+    position: relative;
+    transition: background .15s, transform .15s, box-shadow .15s;
+}
+.calendar-table td.vazio { background: transparent; }
+
+.dia-numero { font-weight: 600; font-size: 1.05rem; }
+
+.calendar-day.livre { background: #e6f4ea; }
+.calendar-day.parcial { background: #fff4d6; }
+.calendar-day.lotado { background: #f3d6d6; }
+.calendar-day.indisponivel { background: #eceff1; color: #aab; }
+
+.calendar-day.clicavel { cursor: pointer; }
+.calendar-day.clicavel:hover,
+.calendar-day.clicavel:focus-visible {
+    outline: none;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 14px rgba(41,128,185,.25);
+    background: #2980b9;
+    color: #fff;
+}
+
+.dia-badge {
+    display: block;
+    margin-top: 6px;
+    background: #ffe066;
+    color: #222;
+    font-size: .75rem;
+    font-weight: 700;
+    border-radius: 6px;
+    padding: 2px 6px;
+    width: fit-content;
+}
+
+.calendar-legenda {
+    list-style: none;
+    padding: 0;
+    margin: 18px 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    font-size: .9rem;
+    color: #555;
+}
+.leg { display: inline-block; width: 14px; height: 14px; border-radius: 4px; vertical-align: -2px; margin-right: 4px; }
+.leg-livre { background: #bfe5c9; }
+.leg-parcial { background: #ffe39a; }
+.leg-lotado { background: #e9b3b3; }
+.leg-minha { background: #ffe066; }
+
+/* Janela de horas */
+.horas-lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); gap: 8px; margin-top: 12px; }
+.hora-btn {
+    background: #2980b9;
+    color: #fff;
+    border: 0;
+    border-radius: 6px;
+    padding: 10px 0;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background .2s;
+}
+.hora-btn:hover { background: #1a5a86; }
+.hora-btn.ocupada { background: #ccc; color: #777; cursor: not-allowed; text-decoration: line-through; }
+
+.lista-reservas { padding-left: 18px; margin: 6px 0 16px; line-height: 1.8; }
+#reservas-do-dia h4 { margin: 8px 0 0; }
+.estado {
+    font-size: .75rem;
+    font-weight: 700;
+    border-radius: 4px;
+    padding: 1px 6px;
+    text-transform: capitalize;
+    color: #fff;
+}
+.estado-pendente { background: #f1c40f; color: #222; }
+.estado-confirmada { background: #27ae60; }
+.estado-cancelada { background: #e74c3c; }
+
+.reserva-resumo { background: #f4f6f8; border-radius: 8px; padding: 12px 14px; line-height: 1.7; }
+
+@media (max-width: 700px) {
+    .calendar-box { padding: 22px 10px; }
+    .calendar-table { border-spacing: 3px; }
+    .calendar-table td { height: 52px; padding: 4px; text-align: center; }
+    .dia-badge { font-size: 0; width: 8px; height: 8px; padding: 0; margin: 4px auto 0; border-radius: 50%; }
+}
